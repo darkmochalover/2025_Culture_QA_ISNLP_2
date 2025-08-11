@@ -6,6 +6,8 @@ util/__pycache__/*.pyc
 
 resource/data/QA
 
+!resource/model/2025-07-31-03-05/checkpoint-260
+
 resource/model
 
 resource/output
@@ -24,8 +26,4 @@ train_wandb.sh
 
 util/load_model_copy.py
 
-inference_2.sh
-
 darkmochalover
-
-!resource/model/2025-07-31-03-05/checkpoint-260
