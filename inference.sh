@@ -1,5 +1,3 @@
-# trillionlabs/Tri-7B
-
 export NCCL_P2P_DISABLE=1
 export NCCL_IB_DISABLE=1
 export CUDA_VISIBLE_DEVICES=1
@@ -8,7 +6,7 @@ export TORCHDYNAMO_VERBOSE=1
 # 반복문을 통해 여러 체크포인트에 대해 추론을 진행
 # checkpoint_num은 체크포인트의 인덱스 번호임 (예: checkpoint-100, checkpoint-200 등)
 # save_result은 추론 결과를 저장할 파일 경로 (이때, 어떤 체크포인트에 대한 결과인지 명시하기 위해 checkpoint_num을 포함)
-# ./resource/model/trillionlabs/Tri-21B/2025-07-31-03-05/checkpoint-$checkpoint_num  \
+
 export HF_HUB_ENABLE_HF_TRANSFER=0
 
 for checkpoint_num in 260

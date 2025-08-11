@@ -24,4 +24,8 @@ train_wandb.sh
 
 util/load_model_copy.py
 
+inference_2.sh
+
 darkmochalover
+
+# !resource/model/2025-07-31-03-05/checkpoint-260
