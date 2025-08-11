@@ -16,6 +16,12 @@ run/score.py
 
 run/eval_ajin.py
 
+run/eval_ajin_copy.py
+
 run/eval_kor.py
 
 train_wandb.sh
+
+util/load_model_copy.py
+
+darkmochalover

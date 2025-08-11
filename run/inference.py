@@ -28,14 +28,7 @@ from src.arg_parser import get_args
 import wandb
 
 import logging
-# from src.data import CustomDataset, DataCollatorForSupervisedDataset
-# from src.data_parse_multi import CustomDataset, DataCollatorForSupervisedDataset # one-shot
-# from src.data_few_label import CustomDataset, DataCollatorForSupervisedDataset
-# from src.data_few_order import CustomDataset, DataCollatorForSupervisedDataset # few-shot
-# from src.data_few_order import parse_mc_question
-# from src.data_CoT_self_verification import CustomDataset, DataCollatorForInferenceDataset
-from src.data_CoT_no_rethink_kor import CustomDataset, DataCollatorForInferenceDataset
-# from src.utils import set_random_seed, prepare_compute_metrics
+from src.data_CoT import CustomDataset, DataCollatorForInferenceDataset
 from src.arg_parser import get_args
 
 from datetime import datetime, timezone, timedelta
@@ -86,15 +79,15 @@ def clean_answer(qtype: str, text: str) -> str:
     # 기타 유형
     return text.replace("\n", " ").strip()
 
-def extract_xml_answer_en(text: str) -> str:
-    answer = text.split("<answer>")[-1]
-    answer = answer.split("</answer>")[0]
+# def extract_xml_answer_en(text: str) -> str:
+#     answer = text.split("<answer>")[-1]
+#     answer = answer.split("</answer>")[0]
     
-    if answer.endswith("<|end_of_text|>"):
-        answer = re.sub(r'\s*<\|end_of_text\|>\s*$', '', answer)
-    elif answer.endswith("<|eot_id|>"):
-        answer = re.sub(r'\s*<\|eot_id\|>\s*$', '', answer)
-    return answer
+#     if answer.endswith("<|end_of_text|>"):
+#         answer = re.sub(r'\s*<\|end_of_text\|>\s*$', '', answer)
+#     elif answer.endswith("<|eot_id|>"):
+#         answer = re.sub(r'\s*<\|eot_id\|>\s*$', '', answer)
+#     return answer
 
 def extract_xml_answer_kor(text: str) -> str:
     answer = text.split("<정답>")[-1]

@@ -322,7 +322,7 @@ def parse_mc_question(raw_question: str):
     formatted_choices = [f"{num}.{text.rstrip()}" for num, text in choices]
 
     return q_text, formatted_choices
-ㄴ
+
 '''
 순서나열형 질문을 파싱하는 함수
 - 보기 기호와 텍스트를 추출하여 정리된 형태로 반환

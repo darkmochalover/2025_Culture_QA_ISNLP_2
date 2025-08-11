@@ -158,26 +158,6 @@ def load_unsloth_model(args,
     print("\n\n[추가된 스페셜 토큰]")
     print(special_tokens_dict['additional_special_tokens'])
     
-    '''
-    주의: OOM나면 이거 tokenizer불러오는것때문에 OOM나는거라서 
-    그냥 if from checkpoint부터 vocab_size = None까지 주석처리 한 후에 
-    vocab_size = [checkpoint의 vocab_size] 로 바꿔야함
-    (config파일 들어가서 확인하든지 아니면 오류메시지 한번뜰거라서 그거 보고 쌩으로 바꿔주면됨)
-    '''
-    # if from_checkpoint:
-    #     tokenizer = AutoTokenizer.from_pretrained(
-    #         args.model_id,                     # 체크포인트가 아닌 base 모델 ID
-    #         trust_remote_code=True,
-    #         add_bos_token=True,
-    #         add_eos_token=True,
-    #     )
-    #     tokenizer.add_special_tokens(special_tokens_dict)
-    #     vocab_size = len(tokenizer)
-    # else:    
-    #     vocab_size = None
-    
-    # vocab_size = 131394
-    
     unsloth_kwargs = {
         "model_name": args.model_id,
         # "model_name": args.saved_checkpoint_dir if from_checkpoint else args.model_id,

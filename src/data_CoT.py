@@ -154,9 +154,7 @@ class CustomDataset(Dataset):
                 self.label.append(labels)
                 self.question_type_list.append(example["input"]["question_type"])
                 self.ground_truth_text.append(labels)
-            
-    
-        self.question_type['선다형'] += copied_data_count
+        
 
     def __len__(self):
         return len(self.inp)

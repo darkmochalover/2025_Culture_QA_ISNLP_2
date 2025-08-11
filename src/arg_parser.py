@@ -13,7 +13,6 @@ def get_args():
     g.add_argument("--device", type=str, required=True, help="device to load the model")
     g.add_argument("--use_auth_token", type=str, help="Hugging Face token for accessing gated models")
     g.add_argument("--target_modules", type=str, default="all_linear", help="all_linear / with_lm_head \ with_emb_token")
-    g.add_argument("--saved_checkpoint_dir", type=str, default=None, help="saved checkpoint directory")
     
     g = parser.add_argument_group("Data Parameter")
     g.add_argument("--dataset_type", type=str, default="all", help="dataset type (all / span / choice / generative)")
@@ -69,7 +68,6 @@ def get_args():
     g.add_argument("--top_k", type=int, default=50, help="top k")
     g.add_argument("--top_p", type=float, default=1.0, help="top p")
     g.add_argument("--num_sc_samples", type=int, default=5, help="SC sampling num")
-    
     g.add_argument("--trainer", type=bool, default=True, help="Trainer usage")
     
     g = parser.add_argument_group("Multi-Adapter Options")

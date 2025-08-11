@@ -19,14 +19,14 @@ from peft import prepare_model_for_kbit_training, LoraConfig, get_peft_model, Ta
 
 from src.utils import set_random_seed, prepare_compute_metrics, preprocess_logits_for_metrics
 from src.arg_parser import get_args
-from src.reward_function_no_self_kor import (format_reward_func, correctness_reward_func, soft_no_rethink_format_reward_func) # 포맷팅 보상함수
+from src.reward_function import (format_reward_func, correctness_reward_func, soft_no_rethink_format_reward_func) # 포맷팅 보상함수
 # from src.reward_function_self_kor import choice_reward_func, short_answer_reward_func, descriptive_answer_reward_func, sequential_order_reward_func # 각 문제유형별 보상함수
 
 from transformers import TrainerCallback, TrainerState, TrainerControl
 import logging
 from datetime import datetime, timezone, timedelta
 from datasets import Dataset
-from src.data_CoT_no_rethink_kor import CustomDataset
+from src.data_CoT import CustomDataset
 from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
@@ -148,17 +148,16 @@ def main(args):
         save_total_limit=20,
         remove_unused_columns=False,
         seed = args.seed,
+        
         num_generations=4,
         
         temperature = 0.7,
-        max_completion_length = 1028, # default: 256
+        max_completion_length = 1024, # default: 256
     )
     
     trainer = GRPOTrainer(
         model=model, 
         reward_funcs = [
-                        # choice_reward_func, short_answer_reward_func, descriptive_answer_reward_func, sequential_order_reward_func,
-                        # hard_rethink_format_reward_func,
                         soft_no_rethink_format_reward_func,
                         format_reward_wrapper,
                         correctness_reward_wrapper,
